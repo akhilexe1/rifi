@@ -10,33 +10,267 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicBlocksRouteImport } from './routes/api/public/blocks'
+import { Route as ApiPublicHomeRouteImport } from './routes/api/public/home'
+import { Route as ApiPublicJourneysRouteImport } from './routes/api/public/journeys'
+import { Route as ApiPublicListingsRouteImport } from './routes/api/public/listings'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicModerationRouteImport } from './routes/api/public/moderation'
+import { Route as ApiPublicNotificationsRouteImport } from './routes/api/public/notifications'
+import { Route as ApiPublicReportsRouteImport } from './routes/api/public/reports'
+import { Route as ApiPublicTransitRouteImport } from './routes/api/public/transit'
+import { Route as ApiPublicVehiclesRouteImport } from './routes/api/public/vehicles'
+import { Route as ApiPublicVerificationRouteImport } from './routes/api/public/verification'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicBlocksIdRouteImport } from './routes/api/public/blocks.$id'
+import { Route as ApiPublicListingsIdRouteImport } from './routes/api/public/listings.$id'
+import { Route as ApiPublicMembersIdRouteImport } from './routes/api/public/members.$id'
+import { Route as ApiPublicVehiclesIdRouteImport } from './routes/api/public/vehicles.$id'
+import { Route as ApiPublicListingsIdJoinRouteImport } from './routes/api/public/listings.$id.join'
+import { Route as ApiPublicListingsIdMessagesRouteImport } from './routes/api/public/listings.$id.messages'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicBlocksRoute = ApiPublicBlocksRouteImport.update({
+  id: '/api/public/blocks',
+  path: '/api/public/blocks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHomeRoute = ApiPublicHomeRouteImport.update({
+  id: '/api/public/home',
+  path: '/api/public/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicJourneysRoute = ApiPublicJourneysRouteImport.update({
+  id: '/api/public/journeys',
+  path: '/api/public/journeys',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicListingsRoute = ApiPublicListingsRouteImport.update({
+  id: '/api/public/listings',
+  path: '/api/public/listings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicModerationRoute = ApiPublicModerationRouteImport.update({
+  id: '/api/public/moderation',
+  path: '/api/public/moderation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicNotificationsRoute = ApiPublicNotificationsRouteImport.update({
+  id: '/api/public/notifications',
+  path: '/api/public/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicReportsRoute = ApiPublicReportsRouteImport.update({
+  id: '/api/public/reports',
+  path: '/api/public/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTransitRoute = ApiPublicTransitRouteImport.update({
+  id: '/api/public/transit',
+  path: '/api/public/transit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVehiclesRoute = ApiPublicVehiclesRouteImport.update({
+  id: '/api/public/vehicles',
+  path: '/api/public/vehicles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVerificationRoute = ApiPublicVerificationRouteImport.update({
+  id: '/api/public/verification',
+  path: '/api/public/verification',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBlocksIdRoute = ApiPublicBlocksIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicBlocksRoute,
+} as any)
+const ApiPublicListingsIdRoute = ApiPublicListingsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicListingsRoute,
+} as any)
+const ApiPublicMembersIdRoute = ApiPublicMembersIdRouteImport.update({
+  id: '/api/public/members/$id',
+  path: '/api/public/members/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVehiclesIdRoute = ApiPublicVehiclesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicVehiclesRoute,
+} as any)
+const ApiPublicListingsIdJoinRoute = ApiPublicListingsIdJoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => ApiPublicListingsIdRoute,
+} as any)
+const ApiPublicListingsIdMessagesRoute =
+  ApiPublicListingsIdMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => ApiPublicListingsIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/journeys': typeof ApiPublicJourneysRoute
+  '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/moderation': typeof ApiPublicModerationRoute
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
+  '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/transit': typeof ApiPublicTransitRoute
+  '/api/public/vehicles': typeof ApiPublicVehiclesRouteWithChildren
+  '/api/public/verification': typeof ApiPublicVerificationRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/blocks/$id': typeof ApiPublicBlocksIdRoute
+  '/api/public/listings/$id': typeof ApiPublicListingsIdRouteWithChildren
+  '/api/public/members/$id': typeof ApiPublicMembersIdRoute
+  '/api/public/vehicles/$id': typeof ApiPublicVehiclesIdRoute
+  '/api/public/listings/$id/join': typeof ApiPublicListingsIdJoinRoute
+  '/api/public/listings/$id/messages': typeof ApiPublicListingsIdMessagesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/journeys': typeof ApiPublicJourneysRoute
+  '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/moderation': typeof ApiPublicModerationRoute
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
+  '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/transit': typeof ApiPublicTransitRoute
+  '/api/public/vehicles': typeof ApiPublicVehiclesRouteWithChildren
+  '/api/public/verification': typeof ApiPublicVerificationRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/blocks/$id': typeof ApiPublicBlocksIdRoute
+  '/api/public/listings/$id': typeof ApiPublicListingsIdRouteWithChildren
+  '/api/public/members/$id': typeof ApiPublicMembersIdRoute
+  '/api/public/vehicles/$id': typeof ApiPublicVehiclesIdRoute
+  '/api/public/listings/$id/join': typeof ApiPublicListingsIdJoinRoute
+  '/api/public/listings/$id/messages': typeof ApiPublicListingsIdMessagesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/blocks': typeof ApiPublicBlocksRouteWithChildren
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/journeys': typeof ApiPublicJourneysRoute
+  '/api/public/listings': typeof ApiPublicListingsRouteWithChildren
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/moderation': typeof ApiPublicModerationRoute
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
+  '/api/public/reports': typeof ApiPublicReportsRoute
+  '/api/public/transit': typeof ApiPublicTransitRoute
+  '/api/public/vehicles': typeof ApiPublicVehiclesRouteWithChildren
+  '/api/public/verification': typeof ApiPublicVerificationRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/blocks/$id': typeof ApiPublicBlocksIdRoute
+  '/api/public/listings/$id': typeof ApiPublicListingsIdRouteWithChildren
+  '/api/public/members/$id': typeof ApiPublicMembersIdRoute
+  '/api/public/vehicles/$id': typeof ApiPublicVehiclesIdRoute
+  '/api/public/listings/$id/join': typeof ApiPublicListingsIdJoinRoute
+  '/api/public/listings/$id/messages': typeof ApiPublicListingsIdMessagesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/public/blocks'
+    | '/api/public/home'
+    | '/api/public/journeys'
+    | '/api/public/listings'
+    | '/api/public/me'
+    | '/api/public/moderation'
+    | '/api/public/notifications'
+    | '/api/public/reports'
+    | '/api/public/transit'
+    | '/api/public/vehicles'
+    | '/api/public/verification'
+    | '/api/public/version'
+    | '/api/public/blocks/$id'
+    | '/api/public/listings/$id'
+    | '/api/public/members/$id'
+    | '/api/public/vehicles/$id'
+    | '/api/public/listings/$id/join'
+    | '/api/public/listings/$id/messages'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/public/blocks'
+    | '/api/public/home'
+    | '/api/public/journeys'
+    | '/api/public/listings'
+    | '/api/public/me'
+    | '/api/public/moderation'
+    | '/api/public/notifications'
+    | '/api/public/reports'
+    | '/api/public/transit'
+    | '/api/public/vehicles'
+    | '/api/public/verification'
+    | '/api/public/version'
+    | '/api/public/blocks/$id'
+    | '/api/public/listings/$id'
+    | '/api/public/members/$id'
+    | '/api/public/vehicles/$id'
+    | '/api/public/listings/$id/join'
+    | '/api/public/listings/$id/messages'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/blocks'
+    | '/api/public/home'
+    | '/api/public/journeys'
+    | '/api/public/listings'
+    | '/api/public/me'
+    | '/api/public/moderation'
+    | '/api/public/notifications'
+    | '/api/public/reports'
+    | '/api/public/transit'
+    | '/api/public/vehicles'
+    | '/api/public/verification'
+    | '/api/public/version'
+    | '/api/public/blocks/$id'
+    | '/api/public/listings/$id'
+    | '/api/public/members/$id'
+    | '/api/public/vehicles/$id'
+    | '/api/public/listings/$id/join'
+    | '/api/public/listings/$id/messages'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicBlocksRoute: typeof ApiPublicBlocksRouteWithChildren
+  ApiPublicHomeRoute: typeof ApiPublicHomeRoute
+  ApiPublicJourneysRoute: typeof ApiPublicJourneysRoute
+  ApiPublicListingsRoute: typeof ApiPublicListingsRouteWithChildren
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicModerationRoute: typeof ApiPublicModerationRoute
+  ApiPublicNotificationsRoute: typeof ApiPublicNotificationsRoute
+  ApiPublicReportsRoute: typeof ApiPublicReportsRoute
+  ApiPublicTransitRoute: typeof ApiPublicTransitRoute
+  ApiPublicVehiclesRoute: typeof ApiPublicVehiclesRouteWithChildren
+  ApiPublicVerificationRoute: typeof ApiPublicVerificationRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicMembersIdRoute: typeof ApiPublicMembersIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +282,197 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/blocks': {
+      id: '/api/public/blocks'
+      path: '/api/public/blocks'
+      fullPath: '/api/public/blocks'
+      preLoaderRoute: typeof ApiPublicBlocksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/home': {
+      id: '/api/public/home'
+      path: '/api/public/home'
+      fullPath: '/api/public/home'
+      preLoaderRoute: typeof ApiPublicHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/journeys': {
+      id: '/api/public/journeys'
+      path: '/api/public/journeys'
+      fullPath: '/api/public/journeys'
+      preLoaderRoute: typeof ApiPublicJourneysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/listings': {
+      id: '/api/public/listings'
+      path: '/api/public/listings'
+      fullPath: '/api/public/listings'
+      preLoaderRoute: typeof ApiPublicListingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/moderation': {
+      id: '/api/public/moderation'
+      path: '/api/public/moderation'
+      fullPath: '/api/public/moderation'
+      preLoaderRoute: typeof ApiPublicModerationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/notifications': {
+      id: '/api/public/notifications'
+      path: '/api/public/notifications'
+      fullPath: '/api/public/notifications'
+      preLoaderRoute: typeof ApiPublicNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/reports': {
+      id: '/api/public/reports'
+      path: '/api/public/reports'
+      fullPath: '/api/public/reports'
+      preLoaderRoute: typeof ApiPublicReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/transit': {
+      id: '/api/public/transit'
+      path: '/api/public/transit'
+      fullPath: '/api/public/transit'
+      preLoaderRoute: typeof ApiPublicTransitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/vehicles': {
+      id: '/api/public/vehicles'
+      path: '/api/public/vehicles'
+      fullPath: '/api/public/vehicles'
+      preLoaderRoute: typeof ApiPublicVehiclesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/verification': {
+      id: '/api/public/verification'
+      path: '/api/public/verification'
+      fullPath: '/api/public/verification'
+      preLoaderRoute: typeof ApiPublicVerificationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/blocks/$id': {
+      id: '/api/public/blocks/$id'
+      path: '/$id'
+      fullPath: '/api/public/blocks/$id'
+      preLoaderRoute: typeof ApiPublicBlocksIdRouteImport
+      parentRoute: typeof ApiPublicBlocksRoute
+    }
+    '/api/public/listings/$id': {
+      id: '/api/public/listings/$id'
+      path: '/$id'
+      fullPath: '/api/public/listings/$id'
+      preLoaderRoute: typeof ApiPublicListingsIdRouteImport
+      parentRoute: typeof ApiPublicListingsRoute
+    }
+    '/api/public/members/$id': {
+      id: '/api/public/members/$id'
+      path: '/api/public/members/$id'
+      fullPath: '/api/public/members/$id'
+      preLoaderRoute: typeof ApiPublicMembersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/vehicles/$id': {
+      id: '/api/public/vehicles/$id'
+      path: '/$id'
+      fullPath: '/api/public/vehicles/$id'
+      preLoaderRoute: typeof ApiPublicVehiclesIdRouteImport
+      parentRoute: typeof ApiPublicVehiclesRoute
+    }
+    '/api/public/listings/$id/join': {
+      id: '/api/public/listings/$id/join'
+      path: '/join'
+      fullPath: '/api/public/listings/$id/join'
+      preLoaderRoute: typeof ApiPublicListingsIdJoinRouteImport
+      parentRoute: typeof ApiPublicListingsIdRoute
+    }
+    '/api/public/listings/$id/messages': {
+      id: '/api/public/listings/$id/messages'
+      path: '/messages'
+      fullPath: '/api/public/listings/$id/messages'
+      preLoaderRoute: typeof ApiPublicListingsIdMessagesRouteImport
+      parentRoute: typeof ApiPublicListingsIdRoute
+    }
   }
 }
 
+interface ApiPublicBlocksRouteChildren {
+  ApiPublicBlocksIdRoute: typeof ApiPublicBlocksIdRoute
+}
+
+const ApiPublicBlocksRouteChildren: ApiPublicBlocksRouteChildren = {
+  ApiPublicBlocksIdRoute: ApiPublicBlocksIdRoute,
+}
+
+const ApiPublicBlocksRouteWithChildren = ApiPublicBlocksRoute._addFileChildren(
+  ApiPublicBlocksRouteChildren,
+)
+
+interface ApiPublicListingsIdRouteChildren {
+  ApiPublicListingsIdJoinRoute: typeof ApiPublicListingsIdJoinRoute
+  ApiPublicListingsIdMessagesRoute: typeof ApiPublicListingsIdMessagesRoute
+}
+
+const ApiPublicListingsIdRouteChildren: ApiPublicListingsIdRouteChildren = {
+  ApiPublicListingsIdJoinRoute: ApiPublicListingsIdJoinRoute,
+  ApiPublicListingsIdMessagesRoute: ApiPublicListingsIdMessagesRoute,
+}
+
+const ApiPublicListingsIdRouteWithChildren =
+  ApiPublicListingsIdRoute._addFileChildren(ApiPublicListingsIdRouteChildren)
+
+interface ApiPublicListingsRouteChildren {
+  ApiPublicListingsIdRoute: typeof ApiPublicListingsIdRouteWithChildren
+}
+
+const ApiPublicListingsRouteChildren: ApiPublicListingsRouteChildren = {
+  ApiPublicListingsIdRoute: ApiPublicListingsIdRouteWithChildren,
+}
+
+const ApiPublicListingsRouteWithChildren =
+  ApiPublicListingsRoute._addFileChildren(ApiPublicListingsRouteChildren)
+
+interface ApiPublicVehiclesRouteChildren {
+  ApiPublicVehiclesIdRoute: typeof ApiPublicVehiclesIdRoute
+}
+
+const ApiPublicVehiclesRouteChildren: ApiPublicVehiclesRouteChildren = {
+  ApiPublicVehiclesIdRoute: ApiPublicVehiclesIdRoute,
+}
+
+const ApiPublicVehiclesRouteWithChildren =
+  ApiPublicVehiclesRoute._addFileChildren(ApiPublicVehiclesRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicBlocksRoute: ApiPublicBlocksRouteWithChildren,
+  ApiPublicHomeRoute: ApiPublicHomeRoute,
+  ApiPublicJourneysRoute: ApiPublicJourneysRoute,
+  ApiPublicListingsRoute: ApiPublicListingsRouteWithChildren,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicModerationRoute: ApiPublicModerationRoute,
+  ApiPublicNotificationsRoute: ApiPublicNotificationsRoute,
+  ApiPublicReportsRoute: ApiPublicReportsRoute,
+  ApiPublicTransitRoute: ApiPublicTransitRoute,
+  ApiPublicVehiclesRoute: ApiPublicVehiclesRouteWithChildren,
+  ApiPublicVerificationRoute: ApiPublicVerificationRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicMembersIdRoute: ApiPublicMembersIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

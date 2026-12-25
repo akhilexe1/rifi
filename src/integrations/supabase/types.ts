@@ -14,16 +14,582 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_id: string
+          blocker_id: string
+          created_at?: string
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blocks_blocked_id_fkey"
+            columns: ["blocked_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "blocks_blocker_id_fkey"
+            columns: ["blocker_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campuses: {
+        Row: {
+          created_at: string
+          id: string
+          location: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          location: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          location?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      listing_members: {
+        Row: {
+          created_at: string
+          id: string
+          listing_id: string
+          note: string | null
+          passenger_count: number
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          listing_id: string
+          note?: string | null
+          passenger_count?: number
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          listing_id?: string
+          note?: string | null
+          passenger_count?: number
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "listing_members_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "listing_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      listings: {
+        Row: {
+          contribution_amount: number | null
+          contribution_kind: string
+          created_at: string
+          depart_at: string
+          destination: string
+          id: string
+          kind: string
+          notes: string | null
+          origin: string
+          owner_id: string
+          party_size: number
+          seats_taken: number
+          seats_total: number
+          split_method: string | null
+          status: string
+          transport: string
+          updated_at: string
+          vehicle_id: string | null
+          vehicle_label: string | null
+          window_minutes: number
+        }
+        ComputedFields: never
+        Insert: {
+          contribution_amount?: number | null
+          contribution_kind?: string
+          created_at?: string
+          depart_at: string
+          destination: string
+          id?: string
+          kind: string
+          notes?: string | null
+          origin: string
+          owner_id: string
+          party_size?: number
+          seats_taken?: number
+          seats_total: number
+          split_method?: string | null
+          status?: string
+          transport: string
+          updated_at?: string
+          vehicle_id?: string | null
+          vehicle_label?: string | null
+          window_minutes?: number
+        }
+        Update: {
+          contribution_amount?: number | null
+          contribution_kind?: string
+          created_at?: string
+          depart_at?: string
+          destination?: string
+          id?: string
+          kind?: string
+          notes?: string | null
+          origin?: string
+          owner_id?: string
+          party_size?: number
+          seats_taken?: number
+          seats_total?: number
+          split_method?: string | null
+          status?: string
+          transport?: string
+          updated_at?: string
+          vehicle_id?: string | null
+          vehicle_label?: string | null
+          window_minutes?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "listings_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "listings_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          listing_id: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          listing_id: string
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          listing_id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notifications: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          kind: string
+          listing_id: string | null
+          read_at: string | null
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          kind: string
+          listing_id?: string | null
+          read_at?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          listing_id?: string | null
+          read_at?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          account_status: string
+          avatar_tone: string
+          campus_id: string | null
+          created_at: string
+          department: string | null
+          display_name: string
+          id: string
+          updated_at: string
+          verification_status: string
+          year_of_study: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          account_status?: string
+          avatar_tone?: string
+          campus_id?: string | null
+          created_at?: string
+          department?: string | null
+          display_name?: string
+          id: string
+          updated_at?: string
+          verification_status?: string
+          year_of_study?: number | null
+        }
+        Update: {
+          account_status?: string
+          avatar_tone?: string
+          campus_id?: string | null
+          created_at?: string
+          department?: string | null
+          display_name?: string
+          id?: string
+          updated_at?: string
+          verification_status?: string
+          year_of_study?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profiles_campus_id_fkey"
+            columns: ["campus_id"]
+            isOneToOne: false
+            referencedRelation: "campuses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reports: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          id: string
+          listing_id: string | null
+          reported_user_id: string | null
+          reporter_id: string
+          resolution_note: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          description: string
+          id?: string
+          listing_id?: string | null
+          reported_user_id?: string | null
+          reporter_id: string
+          resolution_note?: string | null
+          status?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          id?: string
+          listing_id?: string | null
+          reported_user_id?: string | null
+          reporter_id?: string
+          resolution_note?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reports_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_reported_user_id_fkey"
+            columns: ["reported_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      transit_routes: {
+        Row: {
+          data_updated_at: string
+          description: string
+          id: string
+          mode: string
+          name: string
+          sort_order: number
+          source: string
+          stop_names: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          data_updated_at: string
+          description: string
+          id?: string
+          mode: string
+          name: string
+          sort_order?: number
+          source: string
+          stop_names?: string[]
+        }
+        Update: {
+          data_updated_at?: string
+          description?: string
+          id?: string
+          mode?: string
+          name?: string
+          sort_order?: number
+          source?: string
+          stop_names?: string[]
+        }
+        Relationships: []
+      }
+      transit_stops: {
+        Row: {
+          area: string
+          data_updated_at: string
+          id: string
+          name: string
+          sort_order: number
+          source: string
+          stop_type: string
+          transfer_note: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          area: string
+          data_updated_at: string
+          id?: string
+          name: string
+          sort_order?: number
+          source: string
+          stop_type: string
+          transfer_note?: string | null
+        }
+        Update: {
+          area?: string
+          data_updated_at?: string
+          id?: string
+          name?: string
+          sort_order?: number
+          source?: string
+          stop_type?: string
+          transfer_note?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      vehicles: {
+        Row: {
+          created_at: string
+          id: string
+          make_model: string
+          owner_id: string
+          passenger_capacity: number
+          registration_ref: string
+          review_status: string
+          vehicle_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          make_model: string
+          owner_id: string
+          passenger_capacity: number
+          registration_ref: string
+          review_status?: string
+          vehicle_type: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          make_model?: string
+          owner_id?: string
+          passenger_capacity?: number
+          registration_ref?: string
+          review_status?: string
+          vehicle_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicles_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      verification_submissions: {
+        Row: {
+          college_email: string | null
+          created_at: string
+          id: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewer_id: string | null
+          roll_number: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          college_email?: string | null
+          created_at?: string
+          id?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          roll_number: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          college_email?: string | null
+          created_at?: string
+          id?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewer_id?: string | null
+          roll_number?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "verification_submissions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      departures_by_day: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          day: string
+          total: number
+        }[]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      my_listing_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +716,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
