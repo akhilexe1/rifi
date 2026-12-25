@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Mobile app architecture
+
+- Keep the iPhone and Android client in `expo/` and use the adjacent TanStack Start app with Lovable Cloud for shared app data and server routes, so both phone platforms use the same permissioned data source.
