@@ -27,7 +27,10 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.rificampusrides.k5jfms"
+      "package": "app.rificampusrides.k5jfms",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png"
+      }
     }
   }
 }
