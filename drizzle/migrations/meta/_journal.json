@@ -8,6 +8,13 @@
       "when": 1798199866778,
       "tag": "0000_rifi_core_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798278618819,
+      "tag": "0001_restrict_profile_and_listing_reads",
+      "breakpoints": true
     }
   ]
 }

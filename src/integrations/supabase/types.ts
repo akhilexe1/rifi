@@ -586,7 +586,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_verified_student: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       my_listing_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
+      my_request_listing_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
