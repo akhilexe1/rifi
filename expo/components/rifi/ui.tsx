@@ -1,0 +1,369 @@
+import { BlurView } from "expo-blur";
+import { LinearGradient } from "expo-linear-gradient";
+import { router } from "expo-router";
+import { SymbolView } from "expo-symbols";
+import type { ReactNode } from "react";
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  View,
+  type TextInputProps,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { Text } from "@/components/ui/Text";
+import type { ListListingsOutput } from "@/lib/api.gen";
+import { contributionLabel, departLabel, initials, kindLabel, myRequestLabel, seatsLabel, statusLabel } from "@/lib/format";
+import { symbolProps } from "@/lib/symbols";
+import { useAppColorScheme, useThemeColors } from "@/lib/theme";
+import { useTone } from "@/lib/tones";
+import { cn } from "@/lib/utils";
+
+export type Listing = ListListingsOutput["listings"][number];
+export type SymbolName = Parameters<typeof symbolProps>[0];
+
+/** Padding that keeps the last row clear of the tab bar (it floats over content on iPhone). */
+export function useTabBottom(): number {
+  const insets = useSafeAreaInsets();
+  return Platform.OS === "ios" ? insets.bottom + 84 : 24;
+}
+
+/** Warm wash behind every screen, so the frosted panels have something to blur. */
+export function Backdrop() {
+  const c = useThemeColors();
+  return (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <LinearGradient colors={[c.background, c.secondary, c.background]} locations={[0, 0.55, 1]} style={StyleSheet.absoluteFill} />
+      <View className="absolute -right-20 -top-16 h-[260px] w-[260px] rounded-full bg-primary/15" />
+      <View className="absolute -left-24 top-[380px] h-[280px] w-[280px] rounded-full bg-card/70" />
+    </View>
+  );
+}
+
+type ScreenProps = {
+  children: ReactNode;
+  /** A tab screen pads for the status bar and tab bar itself; a pushed screen sits under its header. */
+  tab?: boolean;
+  keyboard?: boolean;
+  refreshing?: boolean;
+  onRefresh?: () => void;
+};
+
+export function Screen({ children, tab = false, keyboard = false, refreshing, onRefresh }: ScreenProps) {
+  const insets = useSafeAreaInsets();
+  const c = useThemeColors();
+  const tabBottom = useTabBottom();
+  const scroll = (
+    <View className="flex-1 bg-background">
+      <Backdrop />
+      <ScrollView
+        className="flex-1"
+        contentContainerStyle={{
+          paddingHorizontal: 20,
+          paddingTop: tab ? insets.top + 12 : 12,
+          paddingBottom: tab ? tabBottom : insets.bottom + 24,
+        }}
+        keyboardShouldPersistTaps="handled"
+        refreshControl={onRefresh ? <RefreshControl refreshing={Boolean(refreshing)} onRefresh={onRefresh} tintColor={c.primary} /> : undefined}
+      >
+        {children}
+      </ScrollView>
+    </View>
+  );
+  if (!keyboard) return scroll;
+  return (
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      {scroll}
+    </KeyboardAvoidingView>
+  );
+}
+
+export function Glass({ children, className }: { children: ReactNode; className?: string }) {
+  const c = useThemeColors();
+  const dark = useAppColorScheme() === "dark";
+  return (
+    <View
+      className={cn("overflow-hidden rounded-card border-hairline border-primary/20", className)}
+      style={{
+        shadowColor: c.primary,
+        shadowOpacity: dark ? 0.2 : 0.12,
+        shadowRadius: 18,
+        shadowOffset: { width: 0, height: 8 },
+        elevation: 2,
+      }}
+    >
+      <BlurView tint={dark ? "dark" : "light"} intensity={40} style={StyleSheet.absoluteFill} />
+      <View pointerEvents="none" className="absolute inset-0 bg-card/55" />
+      <View>{children}</View>
+    </View>
+  );
+}
+
+export function Icon({ name, size = 20, tone = "primary" }: { name: SymbolName; size?: number; tone?: "primary" | "muted" | "onPrimary" | "danger" }) {
+  const c = useThemeColors();
+  const color = tone === "muted" ? c.mutedForeground : tone === "onPrimary" ? c.primaryForeground : tone === "danger" ? c.destructive : c.primary;
+  return <SymbolView {...symbolProps(name)} size={size} tintColor={color} />;
+}
+
+export function Headline({ children, detail }: { children: string; detail?: string }) {
+  return (
+    <View className="mb-margin">
+      <Text accessibilityRole="header" className="text-[34px] font-extrabold leading-[40px] tracking-[-0.8px] text-foreground">
+        {children}
+      </Text>
+      {detail ? <Text className="mt-inline text-[15px] leading-[21px] text-muted-foreground">{detail}</Text> : null}
+    </View>
+  );
+}
+
+export function SectionTitle({ children, action }: { children: string; action?: { label: string; onPress: () => void } }) {
+  return (
+    <View className="mb-item mt-group min-h-[44px] flex-row items-center justify-between">
+      <Text accessibilityRole="header" className="flex-1 text-[22px] font-bold tracking-[-0.3px] text-foreground">
+        {children}
+      </Text>
+      {action ? (
+        <Pressable accessibilityRole="button" onPress={action.onPress} className="min-h-[44px] min-w-[44px] items-end justify-center active:opacity-60">
+          <Text className="text-[15px] font-semibold text-primary">{action.label}</Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+export function Avatar({ name, tone, size = 44 }: { name: string; tone: string; size?: number }) {
+  const color = useTone(tone);
+  const c = useThemeColors();
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no"
+      style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color, alignItems: "center", justifyContent: "center" }}
+    >
+      <Text style={{ color: c.card, fontSize: size * 0.36, fontWeight: "700" }}>{initials(name)}</Text>
+    </View>
+  );
+}
+
+export function Pill({ children, strong = false }: { children: string; strong?: boolean }) {
+  return (
+    <View className={cn("self-start rounded-full px-item py-inline", strong ? "bg-primary" : "bg-primary/10")}>
+      <Text className={cn("text-[13px] font-semibold", strong ? "text-primary-foreground" : "text-primary")}>{children}</Text>
+    </View>
+  );
+}
+
+export function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      onPress={onPress}
+      className={cn("min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-inset active:opacity-70", selected ? "bg-primary" : "bg-card/70")}
+    >
+      <Text className={cn("text-[15px] font-semibold", selected ? "text-primary-foreground" : "text-foreground")}>{label}</Text>
+    </Pressable>
+  );
+}
+
+export function Field({ label, hint, className, ...props }: TextInputProps & { label: string; hint?: string }) {
+  const c = useThemeColors();
+  return (
+    <View>
+      <Text className="mb-inline text-[13px] font-semibold text-muted-foreground">{label}</Text>
+      <TextInput
+        accessibilityLabel={label}
+        placeholderTextColor={c.mutedForeground}
+        className={cn("min-h-[48px] rounded-control bg-input px-inset py-item text-[17px] text-foreground", className)}
+        {...props}
+      />
+      {hint ? <Text className="mt-inline text-[13px] leading-[18px] text-muted-foreground">{hint}</Text> : null}
+    </View>
+  );
+}
+
+export function Notice({ children, icon = "info.circle" }: { children: string; icon?: SymbolName }) {
+  return (
+    <View className="flex-row gap-item rounded-control bg-primary/10 p-item">
+      <Icon name={icon} size={18} />
+      <Text className="flex-1 text-[13px] leading-[19px] text-foreground">{children}</Text>
+    </View>
+  );
+}
+
+export function ActionButton({
+  label,
+  onPress,
+  busy = false,
+  disabled = false,
+  variant = "primary",
+}: {
+  label: string;
+  onPress: () => void;
+  busy?: boolean;
+  disabled?: boolean;
+  variant?: "primary" | "tinted" | "danger";
+}) {
+  const c = useThemeColors();
+  const off = disabled || busy;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: off, busy }}
+      disabled={off}
+      onPress={onPress}
+      className={cn(
+        "min-h-[50px] flex-row items-center justify-center gap-stack rounded-full px-margin active:opacity-80",
+        variant === "primary" ? "bg-primary" : variant === "danger" ? "bg-destructive/15" : "bg-primary/15",
+        off && "opacity-50",
+      )}
+    >
+      {busy ? <ActivityIndicator color={variant === "primary" ? c.primaryForeground : c.primary} /> : null}
+      <Text
+        className={cn(
+          "text-[17px] font-semibold",
+          variant === "primary" ? "text-primary-foreground" : variant === "danger" ? "text-destructive" : "text-primary",
+        )}
+      >
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+export function LoadFailed({ what, onRetry }: { what: string; onRetry: () => void }) {
+  return (
+    <Glass>
+      <View className="gap-item p-inset">
+        <Text className="text-[17px] font-semibold text-foreground">{what} could not be loaded</Text>
+        <Text className="text-[15px] leading-[21px] text-muted-foreground">Check your connection and try again.</Text>
+        <ActionButton label="Try again" variant="tinted" onPress={onRetry} />
+      </View>
+    </Glass>
+  );
+}
+
+export function SkeletonRows({ count = 3 }: { count?: number }) {
+  return (
+    <View accessibilityLabel="Loading" className="gap-item">
+      {Array.from({ length: count }, (_, i) => (
+        <View key={i} className="flex-row items-center gap-item rounded-card bg-card/50 p-inset">
+          <View className="h-[44px] w-[44px] rounded-full bg-muted" />
+          <View className="flex-1 gap-stack">
+            <View className="h-[14px] w-3/4 rounded-full bg-muted" />
+            <View className="h-[12px] w-1/2 rounded-full bg-muted" />
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+export function EmptyCard({ icon, title, detail, action }: { icon: SymbolName; title: string; detail: string; action?: { label: string; onPress: () => void } }) {
+  return (
+    <Glass>
+      <View className="gap-item p-inset">
+        <View className="h-[48px] w-[48px] items-center justify-center rounded-full bg-primary/10">
+          <Icon name={icon} size={24} />
+        </View>
+        <Text className="text-[17px] font-semibold text-foreground">{title}</Text>
+        <Text className="text-[15px] leading-[21px] text-muted-foreground">{detail}</Text>
+        {action ? <ActionButton label={action.label} variant="tinted" onPress={action.onPress} /> : null}
+      </View>
+    </Glass>
+  );
+}
+
+export function SignInCard({ reason }: { reason: string }) {
+  return (
+    <EmptyCard
+      icon="person.circle"
+      title="Sign in to Rifi"
+      detail={reason}
+      action={{ label: "Sign in or create account", onPress: () => router.push("/sign-in") }}
+    />
+  );
+}
+
+export function VerifyCard() {
+  return (
+    <EmptyCard
+      icon="checkmark.circle"
+      title="Verify your student status"
+      detail="Journeys are shared only between verified CMR College students. Send your roll number for a moderator to check."
+      action={{ label: "Start verification", onPress: () => router.push("/verify") }}
+    />
+  );
+}
+
+/** One journey as a row on glass: who, the route, when, seats and what it would cost. */
+export function ListingCard({ listing, badge }: { listing: Listing; badge?: string }) {
+  const mine = myRequestLabel(listing.kind, listing.myRequestStatus);
+  const closed = listing.status !== "open" && listing.status !== "forming";
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${kindLabel(listing.kind, listing.transport)} from ${listing.origin} to ${listing.destination}, ${departLabel(listing.departAt)}`}
+      onPress={() => router.push({ pathname: "/listing/[id]", params: { id: listing.id } })}
+      className="active:opacity-80"
+    >
+      <Glass>
+        <View className="gap-item p-inset">
+          <View className="flex-row items-center gap-item">
+            <Avatar name={listing.owner.displayName} tone={listing.owner.avatarTone} />
+            <View className="flex-1">
+              <Text numberOfLines={1} className="text-[17px] font-semibold text-foreground">
+                {listing.isMine ? "You" : listing.owner.displayName}
+              </Text>
+              <Text numberOfLines={1} className="text-[13px] text-muted-foreground">
+                {kindLabel(listing.kind, listing.transport)} · {departLabel(listing.departAt)}
+              </Text>
+            </View>
+            <View className="h-[36px] w-[36px] items-center justify-center rounded-full bg-primary">
+              <Icon name="arrow.right" size={16} tone="onPrimary" />
+            </View>
+          </View>
+          <View className="flex-row items-center gap-stack">
+            <Text numberOfLines={1} className="shrink text-[17px] font-bold text-foreground">
+              {listing.origin}
+            </Text>
+            <Icon name="arrow.right" size={14} tone="muted" />
+            <Text numberOfLines={1} className="shrink text-[17px] font-bold text-foreground">
+              {listing.destination}
+            </Text>
+          </View>
+          <View className="flex-row flex-wrap items-center gap-stack">
+            <Pill strong={closed}>{closed ? statusLabel(listing.status) : seatsLabel(listing)}</Pill>
+            {listing.contributionAmount !== null ? <Pill>{contributionLabel(listing)}</Pill> : null}
+            {badge ? <Pill strong>{badge}</Pill> : null}
+          </View>
+          {mine ? <Text className="text-[13px] font-semibold text-primary">{mine}</Text> : null}
+        </View>
+      </Glass>
+    </Pressable>
+  );
+}
+
+export function Row({ icon, title, detail, onPress, danger = false }: { icon: SymbolName; title: string; detail?: string; onPress: () => void; danger?: boolean }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={title} onPress={onPress} className="min-h-[60px] flex-row items-center gap-item px-inset py-item active:bg-primary/10">
+      <Icon name={icon} size={20} tone={danger ? "danger" : "primary"} />
+      <View className="flex-1">
+        <Text className={cn("text-[17px] text-foreground", danger && "text-destructive")}>{title}</Text>
+        {detail ? <Text className="text-[13px] leading-[18px] text-muted-foreground">{detail}</Text> : null}
+      </View>
+      <Icon name="chevron.right" size={16} tone="muted" />
+    </Pressable>
+  );
+}
+
+export function Divider() {
+  return <View className="ml-[48px] mr-inset h-hairline bg-primary/20" />;
+}
