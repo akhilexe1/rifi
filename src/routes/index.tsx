@@ -12,10 +12,10 @@ function Index() {
   return (
     <main className="bg-background flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-foreground text-xl font-semibold">Backend for the phone app</h1>
+        <h1 className="text-foreground text-xl font-semibold">Rifi</h1>
         <p className="text-muted-foreground mt-2 text-sm">
-          This web app serves the phone app's API from routes under <code>/api/public</code>. It has no pages of its
-          own.
+          If you just confirmed your email address, your Rifi account is verified. Go back to the Rifi app and
+          sign in.
         </p>
       </div>
     </main>

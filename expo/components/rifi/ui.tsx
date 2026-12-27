@@ -21,6 +21,7 @@ import { Text } from "@/components/ui/Text";
 import type { ListListingsOutput } from "@/lib/api.gen";
 import { contributionLabel, departLabel, initials, kindLabel, myRequestLabel, seatsLabel, statusLabel } from "@/lib/format";
 import { symbolProps } from "@/lib/symbols";
+import { useAccount } from "@/lib/account";
 import { useAppColorScheme, useThemeColors } from "@/lib/theme";
 import { useTone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
@@ -293,14 +294,26 @@ export function SignInCard({ reason }: { reason: string }) {
 }
 
 export function VerifyCard() {
+  const { refresh } = useAccount();
   return (
     <EmptyCard
-      icon="checkmark.circle"
-      title="Verify your student status"
-      detail="Journeys are shared only between verified CMR College students. Send your roll number for a moderator to check."
-      action={{ label: "Start verification", onPress: () => router.push("/verify") }}
+      icon="envelope"
+      title="Confirm your email to get verified"
+      detail="Journeys are shared only between verified students. Open the link in the email Rifi sent you, then check again."
+      action={{ label: "Check again", onPress: () => void refresh() }}
     />
   );
+}
+
+/** Shows its children only to a signed-in (and, when asked, verified) student. */
+export function Gated({ children, reason, verified = false }: { children: ReactNode; reason: string; verified?: boolean }) {
+  const a = useAccount();
+  if (a.loading) return <SkeletonRows />;
+  if (!a.signedIn) return <SignInCard reason={reason} />;
+  if (a.meFailed && !a.me) return <LoadFailed what="Your profile" onRetry={() => void a.refresh()} />;
+  if (!a.me) return <SkeletonRows />;
+  if (verified && !a.verified) return <VerifyCard />;
+  return <>{children}</>;
 }
 
 /** One journey as a row on glass: who, the route, when, seats and what it would cost. */

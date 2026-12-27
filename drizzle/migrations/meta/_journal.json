@@ -15,6 +15,13 @@
       "when": 1798278618819,
       "tag": "0001_restrict_profile_and_listing_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798368609993,
+      "tag": "0002_email_confirmation_verifies_students",
+      "breakpoints": true
     }
   ]
 }

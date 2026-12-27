@@ -78,7 +78,7 @@ export const Route = createFileRoute("/api/public/listings")({
               .maybeSingle();
             if (error) throw error;
             if (!vehicle) throw apiError(404, "Vehicle not found");
-            if (vehicle.review_status === "rejected") throw apiError(403, "This vehicle was not approved by a moderator.");
+            if (vehicle.review_status === "rejected") throw apiError(403, "This vehicle cannot be used for rides.");
             if (seats > vehicle.passenger_capacity) {
               throw apiError(400, `This vehicle can legally carry ${vehicle.passenger_capacity} passenger(s).`);
             }

@@ -82,7 +82,7 @@ export async function requireVerified(supabase: Db, userId: string): Promise<voi
   if (error) throw error;
   if (!data || data.account_status !== "active") throw apiError(403, "Your account is not active.");
   if (data.verification_status !== "verified") {
-    throw apiError(403, "Verify your student status before posting or joining a journey.");
+    throw apiError(403, "Confirm your email address before posting or joining a journey.");
   }
 }
 

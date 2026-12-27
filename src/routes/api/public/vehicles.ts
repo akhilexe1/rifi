@@ -3,6 +3,7 @@ import { z } from "zod/v4";
 
 import { apiError, apiHandlers, apiPost } from "@/lib/api-route";
 import { Vehicle } from "@/lib/api-schemas/rifi";
+import { requireVerified } from "@/lib/rifi.server";
 
 export const Route = createFileRoute("/api/public/vehicles")({
   server: {
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/api/public/vehicles")({
         }),
         output: Vehicle,
         handler: async ({ input, supabase, userId }) => {
+          await requireVerified(supabase, userId);
           if (input.vehicleType !== "car" && input.passengerCapacity !== 1) {
             throw apiError(400, "A bike or scooty can carry one passenger.");
           }
