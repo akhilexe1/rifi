@@ -431,7 +431,7 @@ export function VerifyCard() {
     <EmptyCard
       icon="envelope"
       title="Confirm your email to get verified"
-      detail="Journeys are shared only between verified students. Open the link in the email Rifi sent you, then check again."
+      detail="Journeys are shared only between verified students. Enter the 6-digit code sent to your email inside the app, then check again."
       action={{ label: "Check again", onPress: () => void refresh() }}
     />
   );
