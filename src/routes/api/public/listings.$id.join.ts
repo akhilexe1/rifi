@@ -45,7 +45,14 @@ export const Route = createFileRoute("/api/public/listings/$id/join")({
               throw apiError(409, "You have already asked to join this journey.");
             }
             if (existing.status === "rejected") throw apiError(409, "The organiser declined your earlier request.");
-            const { error: updateError } = await supabase.from("listing_members").update({ status: "pending" }).eq("id", existing.id);
+            const { error: updateError } = await supabase
+              .from("listing_members")
+              .update({
+                status: "pending",
+                passenger_count: input.passengerCount,
+                note: input.note || null,
+              })
+              .eq("id", existing.id);
             if (updateError) throw updateError;
             return { requestId: existing.id, status: "pending" as const };
           }

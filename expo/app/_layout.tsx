@@ -112,6 +112,7 @@ export default function RootLayout() {
                       <Stack.Screen name="edit-profile" options={{ headerShown: true, title: "Edit profile" }} />
                       <Stack.Screen name="safety" options={{ headerShown: true, title: "Safety and privacy" }} />
                       <Stack.Screen name="report" options={{ headerShown: true, title: "Report a problem" }} />
+                      <Stack.Screen name="moderation" options={{ headerShown: true, title: "Moderation queue" }} />
                       </Stack>
                     </AccountProvider>
                   </LovableApiGate>

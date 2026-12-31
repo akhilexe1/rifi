@@ -26,8 +26,8 @@ export default function Journeys() {
       <FlatList
         data={signedIn ? shown : []}
         keyExtractor={(j) => j.listing.id}
-        renderItem={({ item }) => (
-          <ListingCard listing={item.listing} {...(item.pendingRequests > 0 ? { badge: `${item.pendingRequests} waiting for your answer` } : {})} />
+        renderItem={({ item, index }) => (
+          <ListingCard listing={item.listing} index={index} {...(item.pendingRequests > 0 ? { badge: `${item.pendingRequests} waiting for your answer` } : {})} />
         )}
         ItemSeparatorComponent={() => <View className="h-[12px]" />}
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: insets.top + 12, paddingBottom: tabBottom }}

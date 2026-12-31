@@ -71,7 +71,7 @@ export default function Explore() {
         <FlatList
           data={verified ? items : []}
           keyExtractor={(l) => l.id}
-          renderItem={({ item }) => <ListingCard listing={item} />}
+          renderItem={({ item, index }) => <ListingCard listing={item} index={index} />}
           ItemSeparatorComponent={() => <View className="h-[12px]" />}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ paddingHorizontal: 20, paddingTop: insets.top + 12, paddingBottom: tabBottom }}

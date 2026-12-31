@@ -1,8 +1,11 @@
-# Open tasks
+# Status & Open Tasks
 
-- Phone screens: wire Home, Explore, Create, Journeys, Profile and the tab screens to the shared services in `expo/lib/api.gen.ts` (currently only sample-data screens in `expo/components/rifi/screens.tsx`; `expo/app/(tabs)/` has layouts but no screen files).
-- Add phone screens for sign-in/sign-up, student verification, vehicles, journey details (join requests, accept/decline, messages), notifications, transit, safety (report, block), moderation queue, privacy and account deletion.
-- Mount `LovableApiGate` in `expo/app/_layout.tsx` and theme it with `useThemeColors`.
-- Glassmorphism finishing pass: hero with stat chips and the 7-day departures line chart (react-native-svg).
-- Make the first moderator: insert an `admin` row in `user_roles` for the account the user names.
-- Verify sign-in, capacity/acceptance rules end to end, typecheck the phone app, check Quick view and a device.
+## Completed in code
+- Phone screens wired to `expo/lib/api.gen.ts`: Home, Explore, Create, Journeys, Profile, Sign-in, Journey Details (`listing/[id]`), Messages (`chat/[id]`), Notifications, Transit, Vehicles, Edit Profile, Safety & Privacy, Report, and Moderation Queue (`moderation.tsx`).
+- `LovableApiGate` mounted in `expo/app/_layout.tsx`.
+- Glassmorphism UI with warm beige (`#f5dabf`) / deep burgundy (`#6c151e`) palette, hero card, stat chips with rolling numbers, 7-day departures `LineChart` & `Sparkline`, tactile spring press feedback, drifting ambient backdrop orbs, breathing skeletons, and staggered entrance animations (all respecting Reduce Motion).
+- Re-request bug fixed in `src/routes/api/public/listings.$id.join.ts` so re-applying after a withdrawal updates `passenger_count` and `note`.
+
+## Remaining
+- Make the first moderator: insert an `admin` row in `user_roles` in Lovable Cloud for your account.
+- Push changes to GitHub (`main`) so they sync back to Lovable, then run `npx expo start` / check on a physical device and verify sign-in, email confirmation, capacity/acceptance rules, and chat end to end.
