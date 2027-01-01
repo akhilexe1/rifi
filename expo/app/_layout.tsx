@@ -21,6 +21,7 @@ import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/them
 import { LovableApiGate } from "../components/lovable-api-gate";
 import { AccountProvider } from "../lib/account";
 import { ToastHost } from "../components/ui/Toast";
+import { SplashIntro } from "../components/rifi/SplashIntro";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -118,6 +119,7 @@ export default function RootLayout() {
                   </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />
+                <SplashIntro />
               </ThemeProvider>
             </LovableSimulatorGuard>
           </LovablePreviewSafeArea>

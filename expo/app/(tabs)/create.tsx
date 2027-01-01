@@ -52,7 +52,7 @@ export default function Create() {
   const openSeats = Math.min(seats, maxSeats);
   const money = amount.trim() === "" ? null : Number(amount);
   const moneyBad = money !== null && (!Number.isFinite(money) || money < 0);
-  const ready = origin.trim().length >= 2 && destination.trim().length >= 2 && !moneyBad && (kind !== "ride" || vehicle !== null) && when.getTime() > Date.now();
+  const ready = origin.trim().length >= 2 && destination.trim().length >= 2 && (kind === "request" || !moneyBad) && (kind !== "ride" || vehicle !== null) && when.getTime() > Date.now();
 
   const submit = async () => {
     setBusy(true);
@@ -67,7 +67,7 @@ export default function Create() {
         seats: openSeats,
         ...(kind !== "ride" ? { partySize: party } : {}),
         ...(kind === "ride" && vehicle ? { vehicleId: vehicle.id } : {}),
-        ...(money !== null ? { contributionAmount: money, contributionKind: agreed } : {}),
+        ...(kind !== "request" && money !== null ? { contributionAmount: money, contributionKind: agreed } : {}),
         ...(split.trim() ? { splitMethod: split.trim() } : {}),
         ...(notes.trim() ? { notes: notes.trim() } : {}),
       };
@@ -188,23 +188,27 @@ export default function Create() {
 
           <Glass>
             <View className="gap-item p-inset">
-              <Field
-                label="Contribution per person (₹, optional)"
-                value={amount}
-                onChangeText={setAmount}
-                keyboardType="numeric"
-                placeholder="0"
-                hint={moneyBad ? "Enter an amount in rupees, numbers only." : "Shown for information only. Rifi never collects or handles money."}
-              />
-              <SegmentedControl
-                options={[
-                  { label: "Estimate", value: "estimate" },
-                  { label: "Agreed amount", value: "agreed" },
-                ]}
-                value={agreed}
-                onChange={setAgreed}
-              />
-              {kind === "group" ? <Field label="How the fare is split (optional)" value={split} onChangeText={setSplit} placeholder="Equal split at drop-off" maxLength={120} /> : null}
+              {kind !== "request" ? (
+                <>
+                  <Field
+                    label="Contribution per person (₹, optional)"
+                    value={amount}
+                    onChangeText={setAmount}
+                    keyboardType="numeric"
+                    placeholder="0"
+                    hint={moneyBad ? "Enter an amount in rupees, numbers only." : "Shown for information only. Rifi never collects or handles money."}
+                  />
+                  <SegmentedControl
+                    options={[
+                      { label: "Estimate", value: "estimate" },
+                      { label: "Agreed amount", value: "agreed" },
+                    ]}
+                    value={agreed}
+                    onChange={setAgreed}
+                  />
+                  {kind === "group" ? <Field label="How the fare is split (optional)" value={split} onChangeText={setSplit} placeholder="Equal split at drop-off" maxLength={120} /> : null}
+                </>
+              ) : null}
               <Field label="Notes (optional)" value={notes} onChangeText={setNotes} placeholder="Meeting point, helmet, luggage…" multiline maxLength={400} />
             </View>
           </Glass>

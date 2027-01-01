@@ -88,13 +88,15 @@ function Inner({ id }: { id: string }) {
               <Text className="flex-1 text-[17px] text-foreground">{l.vehicleLabel}</Text>
             </View>
           ) : null}
-          <View className="flex-row items-center gap-stack">
-            <Icon name="banknote" size={18} />
-            <Text className="flex-1 text-[17px] text-foreground">
-              {contributionLabel(l)}
-              {l.splitMethod ? ` · ${l.splitMethod}` : ""}
-            </Text>
-          </View>
+          {l.kind !== "request" ? (
+            <View className="flex-row items-center gap-stack">
+              <Icon name="banknote" size={18} />
+              <Text className="flex-1 text-[17px] text-foreground">
+                {contributionLabel(l)}
+                {l.splitMethod ? ` · ${l.splitMethod}` : ""}
+              </Text>
+            </View>
+          ) : null}
           {l.notes ? <Text className="text-[15px] leading-[21px] text-muted-foreground">{l.notes}</Text> : null}
         </View>
       </Glass>
