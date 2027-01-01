@@ -36,6 +36,17 @@
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#f5dabf"
       }
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "66af75b9-a3c7-48dc-889a-d63c2db2e95f"
+      }
+    },
+    "owner": "akhi.ii"
   }
 }
