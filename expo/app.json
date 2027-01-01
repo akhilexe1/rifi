@@ -1,17 +1,21 @@
 {
   "expo": {
-    "name": "Rifi Campus Rides",
-    "slug": "p1b24efb25cae40f0a02131cd90be8aa1",
+    "name": "Rifi",
+    "slug": "rifi",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "p1b24efb25cae40f0a02131cd90be8aa1",
-    "platforms": ["ios", "android", "web"],
+    "scheme": "rifi",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.rificampusrides.k5jfms"
+      "bundleIdentifier": "app.rifi.campus"
     },
     "web": {
       "bundler": "metro",
@@ -27,9 +31,10 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.rificampusrides.k5jfms",
+      "package": "app.rifi.campus",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/icon.png"
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#f5dabf"
       }
     }
   }
