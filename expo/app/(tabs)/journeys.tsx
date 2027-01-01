@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { FlatList, View } from "react-native";
+import { FlatList, Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SegmentedControl } from "@/components/native";
@@ -30,7 +30,7 @@ export default function Journeys() {
           <ListingCard listing={item.listing} index={index} {...(item.pendingRequests > 0 ? { badge: `${item.pendingRequests} waiting for your answer` } : {})} />
         )}
         ItemSeparatorComponent={() => <View className="h-[12px]" />}
-        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: insets.top + 12, paddingBottom: tabBottom }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: insets.top + 12, paddingBottom: tabBottom, ...(Platform.OS === "web" ? { width: "100%", maxWidth: 520, alignSelf: "center" } : null) }}
         refreshing={false}
         onRefresh={() => void load.reload()}
         ListHeaderComponent={

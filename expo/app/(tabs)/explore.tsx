@@ -74,7 +74,7 @@ export default function Explore() {
           renderItem={({ item, index }) => <ListingCard listing={item} index={index} />}
           ItemSeparatorComponent={() => <View className="h-[12px]" />}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: insets.top + 12, paddingBottom: tabBottom }}
+          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: insets.top + 12, paddingBottom: tabBottom, ...(Platform.OS === "web" ? { width: "100%", maxWidth: 520, alignSelf: "center" } : null) }}
           onEndReached={() => void loadMore()}
           onEndReachedThreshold={0.4}
           refreshing={false}

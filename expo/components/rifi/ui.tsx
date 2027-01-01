@@ -42,8 +42,6 @@ import { cn } from "@/lib/utils";
 export type Listing = ListListingsOutput["listings"][number];
 export type SymbolName = Parameters<typeof symbolProps>[0];
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
-
 /** Padding that keeps the last row clear of the tab bar (it floats over content on iPhone). */
 export function useTabBottom(): number {
   const insets = useSafeAreaInsets();
@@ -67,25 +65,27 @@ export function PressScale({
   }));
 
   return (
-    <AnimatedPressable
-      {...props}
-      className={className}
-      style={[style, animated]}
-      onPressIn={(e) => {
-        if (!reduceMotion && !props.disabled) {
-          scale.value = withSpring(scaleTo, { dampingRatio: 0.72, duration: tempo.press });
-        }
-        onPressIn?.(e);
-      }}
-      onPressOut={(e) => {
-        if (!reduceMotion) {
-          scale.value = withSpring(1, { dampingRatio: 0.65, duration: tempo.card });
-        }
-        onPressOut?.(e);
-      }}
-    >
-      {children}
-    </AnimatedPressable>
+    <Animated.View style={[animated, { maxWidth: "100%" }]}>
+      <Pressable
+        {...props}
+        className={className}
+        style={style}
+        onPressIn={(e) => {
+          if (!reduceMotion && !props.disabled) {
+            scale.value = withSpring(scaleTo, { dampingRatio: 0.72, duration: tempo.press });
+          }
+          onPressIn?.(e);
+        }}
+        onPressOut={(e) => {
+          if (!reduceMotion) {
+            scale.value = withSpring(1, { dampingRatio: 0.65, duration: tempo.card });
+          }
+          onPressOut?.(e);
+        }}
+      >
+        {children}
+      </Pressable>
+    </Animated.View>
   );
 }
 
@@ -144,7 +144,7 @@ export function Backdrop() {
   }));
 
   return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: "hidden" }]}>
       <LinearGradient colors={[c.background, c.secondary, c.background]} locations={[0, 0.55, 1]} style={StyleSheet.absoluteFill} />
       <Animated.View style={orbA} className="absolute -right-20 -top-16 h-[260px] w-[260px] rounded-full bg-primary/15" />
       <Animated.View style={orbB} className="absolute -left-24 top-[380px] h-[280px] w-[280px] rounded-full bg-card/70" />
@@ -174,6 +174,7 @@ export function Screen({ children, tab = false, keyboard = false, refreshing, on
           paddingHorizontal: 20,
           paddingTop: tab ? insets.top + 12 : 12,
           paddingBottom: tab ? tabBottom : insets.bottom + 24,
+          ...(Platform.OS === "web" ? { width: "100%", maxWidth: 520, alignSelf: "center" } : null),
         }}
         keyboardShouldPersistTaps="handled"
         refreshControl={onRefresh ? <RefreshControl refreshing={Boolean(refreshing)} onRefresh={onRefresh} tintColor={c.primary} /> : undefined}
@@ -204,8 +205,20 @@ export function Glass({ children, className }: { children: ReactNode; className?
         elevation: 2,
       }}
     >
-      <BlurView tint={dark ? "dark" : "light"} intensity={40} style={StyleSheet.absoluteFill} />
-      <View pointerEvents="none" className="absolute inset-0 bg-card/55" />
+      {Platform.OS === "web" ? (
+        <View
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: dark ? "rgba(42, 23, 25, 0.78)" : "rgba(255, 244, 234, 0.86)" },
+          ]}
+        />
+      ) : (
+        <>
+          <BlurView tint={dark ? "dark" : "light"} intensity={40} style={StyleSheet.absoluteFill} />
+          <View pointerEvents="none" className="absolute inset-0 bg-card/55" />
+        </>
+      )}
       <View>{children}</View>
     </View>
   );

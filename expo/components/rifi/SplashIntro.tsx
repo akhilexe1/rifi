@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -9,7 +9,7 @@ import Animated, {
   withSpring,
   withTiming,
 } from "react-native-reanimated";
-import Svg, { Path } from "react-native-svg";
+import Svg, { Path, Rect } from "react-native-svg";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { Text } from "@/components/ui/Text";
@@ -18,13 +18,59 @@ import { useReduceMotion } from "@/lib/motion";
 const BG = "#f5dabf";
 const FG = "#6c151e";
 
+const WORDMARK_FONT = Platform.select({
+  web: "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  default: undefined,
+});
+
 /** Crisp four-point sparkle star used as the dot of each lowercase "i" in Rifi. */
-function SparkleDot({ size = 18 }: { size?: number }) {
+function SparkleDot({ size = 20 }: { size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" accessibilityElementsHidden importantForAccessibility="no">
       <Path
         d="M12 1C12.8 7.5 16.5 11.2 23 12C16.5 12.8 12.8 16.5 12 23C11.2 16.5 7.5 12.8 1 12C7.5 11.2 11.2 7.5 12 1Z"
         fill={FG}
+      />
+    </Svg>
+  );
+}
+
+/** Font-independent rounded lowercase "i" stem so sparkle alignment matches on every OS & browser. */
+function IStem() {
+  return (
+    <Svg width={15} height={44} viewBox="0 0 15 44" accessibilityElementsHidden importantForAccessibility="no">
+      <Rect x={0.5} y={0.5} width={14} height={43} rx={5.5} ry={5.5} fill={FG} />
+    </Svg>
+  );
+}
+
+/** Font-independent rounded bold uppercase "R" matching the IStem weight and baseline. */
+function RGlyph() {
+  return (
+    <Svg width={50} height={64} viewBox="0 0 50 64" accessibilityElementsHidden importantForAccessibility="no">
+      <Path
+        d="M9 9V55.5M9 9H25C36 9 41 15 41 22.5C41 30 36 35.5 25 35.5H9M25 35.5L40.5 55.5"
+        fill="none"
+        stroke={FG}
+        strokeWidth={13.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+/** Font-independent rounded bold lowercase "f" matching the IStem weight and baseline. */
+function FGlyph() {
+  return (
+    <Svg width={36} height={64} viewBox="0 0 36 64" accessibilityElementsHidden importantForAccessibility="no">
+      <Path
+        d="M29 9C21 9 18 13.5 18 22V55.5M7.5 26.5H28.5"
+        fill="none"
+        stroke={FG}
+        strokeWidth={13.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </Svg>
   );
@@ -82,16 +128,20 @@ function Letter({
     );
   }
 
+  if (sparkle) {
+    return (
+      <Animated.View style={[styles.sparkleLetterWrap, letterStyle]}>
+        <Animated.View style={[styles.sparkleBox, starStyle]}>
+          <SparkleDot size={21} />
+        </Animated.View>
+        <IStem />
+      </Animated.View>
+    );
+  }
+
   return (
     <Animated.View style={[styles.letterWrap, letterStyle]}>
-      {sparkle ? (
-        <Animated.View style={[styles.sparklePos, starStyle]}>
-          <SparkleDot size={19} />
-        </Animated.View>
-      ) : null}
-      <Text allowFontScaling={false} style={styles.glyph}>
-        {sparkle ? "ı" : char}
-      </Text>
+      {char === "R" ? <RGlyph /> : <FGlyph />}
     </Animated.View>
   );
 }
@@ -107,6 +157,9 @@ export function SplashIntro() {
 
   useEffect(() => {
     const finish = () => setVisible(false);
+    // Safety timer guarantees dismissal on web browsers even if a worklet callback is skipped.
+    const safety = setTimeout(finish, reduceMotion ? 900 : 2550);
+
     if (reduceMotion) {
       overlayOpacity.value = withDelay(
         500,
@@ -114,7 +167,7 @@ export function SplashIntro() {
           if (done) scheduleOnRN(finish);
         }),
       );
-      return;
+      return () => clearTimeout(safety);
     }
 
     taglineOpacity.value = withDelay(760, withTiming(1, { duration: 360, easing: Easing.out(Easing.cubic) }));
@@ -127,6 +180,8 @@ export function SplashIntro() {
         if (done) scheduleOnRN(finish);
       }),
     );
+
+    return () => clearTimeout(safety);
   }, [overlayOpacity, overlayScale, reduceMotion, taglineOpacity, taglineY]);
 
   const containerStyle = useAnimatedStyle(() => ({
@@ -142,7 +197,15 @@ export function SplashIntro() {
   if (!visible) return null;
 
   return (
-    <Animated.View pointerEvents="none" style={[styles.overlay, containerStyle]} accessibilityLabel="Rifi">
+    <Animated.View
+      pointerEvents="none"
+      style={[
+        styles.overlay,
+        Platform.OS === "web" ? ({ position: "fixed" } as object) : null,
+        containerStyle,
+      ]}
+      accessibilityLabel="Rifi"
+    >
       <View style={styles.wordmark}>
         <Letter char="R" delay={140} />
         <Letter sparkle delay={260} />
@@ -151,7 +214,7 @@ export function SplashIntro() {
         <Letter isDot delay={620} />
       </View>
       <Animated.View style={taglineStyle}>
-        <Text allowFontScaling={false} style={styles.tagline}>
+        <Text allowFontScaling={false} style={[styles.tagline, WORDMARK_FONT ? { fontFamily: WORDMARK_FONT } : null]}>
           Your Ride. Your Route. Our Journey.
         </Text>
       </Animated.View>
@@ -165,7 +228,7 @@ const styles = StyleSheet.create({
     backgroundColor: BG,
     alignItems: "center",
     justifyContent: "center",
-    zIndex: 999,
+    zIndex: 9999,
     elevation: 999,
   },
   wordmark: {
@@ -173,9 +236,19 @@ const styles = StyleSheet.create({
     alignItems: "flex-end",
   },
   letterWrap: {
-    position: "relative",
     alignItems: "center",
     justifyContent: "flex-end",
+  },
+  sparkleLetterWrap: {
+    alignItems: "center",
+    justifyContent: "flex-end",
+    marginHorizontal: 3,
+    paddingBottom: 2,
+  },
+  sparkleBox: {
+    marginBottom: 4,
+    alignItems: "center",
+    justifyContent: "center",
   },
   glyph: {
     fontSize: 82,
@@ -184,14 +257,9 @@ const styles = StyleSheet.create({
     color: FG,
     letterSpacing: -2,
   },
-  sparklePos: {
-    position: "absolute",
-    top: 4,
-    zIndex: 2,
-  },
   dotWrap: {
     marginLeft: 3,
-    marginBottom: 15,
+    marginBottom: 2,
   },
   period: {
     width: 16,
@@ -200,10 +268,12 @@ const styles = StyleSheet.create({
     backgroundColor: FG,
   },
   tagline: {
-    marginTop: 14,
+    marginTop: 10,
     fontSize: 16,
     fontWeight: "600",
     color: FG,
     letterSpacing: 0.1,
+    textAlign: "center",
+    paddingHorizontal: 20,
   },
 });
