@@ -590,6 +590,17 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: boolean
       }
+      journey_members: {
+        Args: { _listing_id: string }
+        Returns: {
+          created_at: string
+          id: string
+          passenger_count: number
+          status: string
+          user_id: string
+        }[]
+      }
+      my_account_status: { Args: Record<PropertyKey, never>; Returns: string }
       my_listing_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
       my_request_listing_ids: {
         Args: Record<PropertyKey, never>

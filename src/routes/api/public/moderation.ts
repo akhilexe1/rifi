@@ -124,13 +124,15 @@ export const Route = createFileRoute("/api/public/moderation")({
             const { error } = await supabase
               .from("vehicles")
               .update({ review_status: input.approve ? "approved" : "rejected" })
-              .eq("id", input.id);
+              .eq("id", input.id)
+              .eq("review_status", "pending");
             if (error) throw error;
           } else {
             const { error } = await supabase
               .from("reports")
               .update({ status: input.approve ? "resolved" : "dismissed", resolution_note: input.note || null })
-              .eq("id", input.id);
+              .eq("id", input.id)
+              .eq("status", "open");
             if (error) throw error;
           }
           return { ok: true };

@@ -3,13 +3,14 @@ import { z } from "zod/v4";
 
 import { apiDelete, apiGet, apiHandlers, apiPatch, withoutUndefined } from "@/lib/api-route";
 import { AVATAR_TONES, Me, Ok } from "@/lib/api-schemas/rifi";
+import { myAccountStatus, requireActive } from "@/lib/rifi.server";
 
 type Db = Parameters<Parameters<typeof apiGet>[0]["handler"]>[0]["supabase"];
 
 async function loadMe(supabase: Db, userId: string) {
   let { data: profile, error } = await supabase
     .from("profiles")
-    .select("id, display_name, department, year_of_study, avatar_tone, verification_status, account_status, campus_id")
+    .select("id, display_name, department, year_of_study, avatar_tone, verification_status, campus_id")
     .eq("id", userId)
     .maybeSingle();
   if (error) throw error;
@@ -17,12 +18,13 @@ async function loadMe(supabase: Db, userId: string) {
     const created = await supabase
       .from("profiles")
       .insert({ id: userId })
-      .select("id, display_name, department, year_of_study, avatar_tone, verification_status, account_status, campus_id")
+      .select("id, display_name, department, year_of_study, avatar_tone, verification_status, campus_id")
       .single();
     if (created.error) throw created.error;
     profile = created.data;
   }
-  const [campus, submission, role, vehicles] = await Promise.all([
+  const [accountStatus, campus, submission, role, vehicles] = await Promise.all([
+    myAccountStatus(supabase),
     profile.campus_id
       ? supabase.from("campuses").select("name").eq("id", profile.campus_id).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
@@ -61,7 +63,7 @@ async function loadMe(supabase: Db, userId: string) {
     campusName: campus.data?.name ?? null,
     verification,
     verificationNote: verification === "rejected" ? (submission.data?.review_note ?? null) : null,
-    accountStatus: profile.account_status as "active" | "suspended",
+    accountStatus,
     isModerator: role.data === true,
     vehicles: vehicles.data.map((v) => ({
       id: v.id,
@@ -99,6 +101,7 @@ export const Route = createFileRoute("/api/public/me")({
             avatar_tone: input.avatarTone,
           });
           if (Object.keys(patch).length > 0) {
+            await requireActive(supabase);
             const { error } = await supabase.from("profiles").update(patch).eq("id", userId);
             if (error) throw error;
           }

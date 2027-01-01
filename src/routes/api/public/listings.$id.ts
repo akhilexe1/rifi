@@ -34,6 +34,14 @@ export const Route = createFileRoute("/api/public/listings/$id")({
             .eq("listing_id", input.id)
             .order("created_at", { ascending: true });
           if (memberError) throw memberError;
+          // Passengers see who else is confirmed, without each other's notes.
+          if (!listing.isMine) {
+            const { data: confirmed, error: confirmedError } = await supabase.rpc("journey_members", { _listing_id: input.id });
+            if (confirmedError) throw confirmedError;
+            const seen = new Set(memberRows.map((m) => m.id));
+            for (const m of confirmed) if (!seen.has(m.id)) memberRows.push({ ...m, note: null });
+            memberRows.sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id));
+          }
           const people = await loadPeople(
             supabase,
             memberRows.map((m) => m.user_id),

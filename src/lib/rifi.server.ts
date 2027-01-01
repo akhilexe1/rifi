@@ -77,10 +77,22 @@ export async function hydrateListings(supabase: Db, userId: string, rows: Listin
   });
 }
 
-export async function requireVerified(supabase: Db, userId: string): Promise<void> {
-  const { data, error } = await supabase.from("profiles").select("verification_status, account_status").eq("id", userId).maybeSingle();
+/** Account status is private to its owner, so it is read through the signed-in user's own lookup. */
+export async function myAccountStatus(supabase: Db): Promise<"active" | "suspended"> {
+  const { data, error } = await supabase.rpc("my_account_status");
   if (error) throw error;
-  if (!data || data.account_status !== "active") throw apiError(403, "Your account is not active.");
+  return data === "active" ? "active" : "suspended";
+}
+
+export async function requireActive(supabase: Db): Promise<void> {
+  if ((await myAccountStatus(supabase)) !== "active") throw apiError(403, "Your account is not active.");
+}
+
+export async function requireVerified(supabase: Db, userId: string): Promise<void> {
+  await requireActive(supabase);
+  const { data, error } = await supabase.from("profiles").select("verification_status").eq("id", userId).maybeSingle();
+  if (error) throw error;
+  if (!data) throw apiError(403, "Your account is not active.");
   if (data.verification_status !== "verified") {
     throw apiError(403, "Confirm your email address before posting or joining a journey.");
   }

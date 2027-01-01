@@ -22,6 +22,20 @@
       "when": 1798368609993,
       "tag": "0002_email_confirmation_verifies_students",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798788950436,
+      "tag": "0003_harden_review_status_and_timestamps",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798788978467,
+      "tag": "0004_closed_reports_survive_account_removal",
+      "breakpoints": true
     }
   ]
 }
