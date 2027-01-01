@@ -1,7 +1,6 @@
-import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
+import Svg, { Path } from "react-native-svg";
 
 import { LineChart, Sparkline } from "@/components/rifi/charts";
 import { EmptyCard, Glass, Icon, ListingCard, LoadFailed, PressScale, RiseIn, Row, Screen, SectionTitle, SignInCard, SkeletonRows, VerifyCard } from "@/components/rifi/ui";
@@ -38,6 +37,48 @@ function Stat({ value, label, index, onPress }: { value: number; label: string; 
   );
 }
 
+function SparkleDot({ color, size = 10 }: { color: string; size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" accessibilityElementsHidden importantForAccessibility="no">
+      <Path
+        d="M12 1C12.8 7.5 16.5 11.2 23 12C16.5 12.8 12.8 16.5 12 23C11.2 16.5 7.5 12.8 1 12C7.5 11.2 11.2 7.5 12 1Z"
+        fill={color}
+      />
+    </Svg>
+  );
+}
+
+/** Compact brand wordmark: bold "Rifi." with four-point sparkle dots on both "i" letters. */
+function RifiWordmark({ color }: { color: string }) {
+  return (
+    <View accessibilityRole="header" accessibilityLabel="Rifi" className="flex-row items-end">
+      <Text allowFontScaling={false} style={{ fontSize: 34, lineHeight: 38, fontWeight: "900", color, letterSpacing: -1 }}>
+        R
+      </Text>
+      <View style={{ position: "relative", alignItems: "center", justifyContent: "flex-end" }}>
+        <View style={{ position: "absolute", top: 2, zIndex: 2 }}>
+          <SparkleDot color={color} size={9} />
+        </View>
+        <Text allowFontScaling={false} style={{ fontSize: 34, lineHeight: 38, fontWeight: "900", color, letterSpacing: -1 }}>
+          ı
+        </Text>
+      </View>
+      <Text allowFontScaling={false} style={{ fontSize: 34, lineHeight: 38, fontWeight: "900", color, letterSpacing: -1 }}>
+        f
+      </Text>
+      <View style={{ position: "relative", alignItems: "center", justifyContent: "flex-end" }}>
+        <View style={{ position: "absolute", top: 2, zIndex: 2 }}>
+          <SparkleDot color={color} size={9} />
+        </View>
+        <Text allowFontScaling={false} style={{ fontSize: 34, lineHeight: 38, fontWeight: "900", color, letterSpacing: -1 }}>
+          ı
+        </Text>
+      </View>
+      <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: color, marginLeft: 1.5, marginBottom: 7 }} />
+    </View>
+  );
+}
+
 export default function Home() {
   const c = useThemeColors();
   const account = useAccount();
@@ -51,11 +92,13 @@ export default function Home() {
     <Screen tab refreshing={false} onRefresh={() => void home.reload()}>
       <RiseIn index={0}>
         <View className="mb-item min-h-[48px] flex-row items-center justify-between">
-          <View className="flex-1">
-            <Text className="text-[13px] font-semibold text-muted-foreground">CMR College · Kandlakoya</Text>
-            <Text accessibilityRole="header" numberOfLines={1} className="text-[28px] font-extrabold tracking-[-0.6px] text-foreground">
-              {account.me ? `Hi, ${account.me.displayName.split(" ")[0]}` : "Rifi"}
-            </Text>
+          <View className="flex-1 gap-[2px]">
+            <RifiWordmark color={c.foreground} />
+            {account.me ? (
+              <Text numberOfLines={1} className="text-[14px] font-semibold text-muted-foreground">
+                Hi, {account.me.displayName.split(" ")[0]}
+              </Text>
+            ) : null}
           </View>
           <PressScale
             accessibilityRole="button"
@@ -70,27 +113,22 @@ export default function Home() {
       </RiseIn>
 
       <RiseIn index={1}>
-        <View className="overflow-hidden rounded-card">
-          <Image
-            source={require("@/assets/rifi-campus-rides.jpg")}
-            style={{ width: "100%", height: 250 }}
-            contentFit="cover"
-            accessibilityLabel="Three students with a scooty and a bicycle outside the campus"
-          />
-          <LinearGradient colors={["transparent", c.primary]} locations={[0.25, 1]} style={StyleSheet.absoluteFill} />
-          <View className="absolute bottom-0 left-0 right-0 gap-item p-inset">
-            <Text className="text-[30px] font-extrabold leading-[34px] tracking-[-0.6px] text-primary-foreground">Your ride. Your route.{"\n"}Our journey.</Text>
+        <Glass>
+          <View className="gap-item p-inset">
+            <Text className="text-[24px] font-extrabold leading-[29px] tracking-[-0.5px] text-foreground">
+              Your ride. Your route.{"\n"}Our journey.
+            </Text>
             <PressScale
               accessibilityRole="button"
               onPress={() => router.push("/(tabs)/explore")}
               scaleTo={0.95}
-              className="min-h-[46px] flex-row items-center gap-stack self-start rounded-full bg-card px-margin active:opacity-85"
+              className="min-h-[46px] flex-row items-center gap-stack self-start rounded-full bg-primary px-margin active:opacity-85"
             >
-              <Text className="text-[16px] font-bold text-primary">Find a journey</Text>
-              <Icon name="arrow.right" size={16} />
+              <Text className="text-[16px] font-bold text-primary-foreground">Find a journey</Text>
+              <Icon name="arrow.right" size={16} tone="onPrimary" />
             </PressScale>
           </View>
-        </View>
+        </Glass>
       </RiseIn>
 
       {!account.signedIn && !account.loading ? (
