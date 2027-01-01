@@ -4,7 +4,7 @@ import { FlatList, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SegmentedControl } from "@/components/native";
-import { Backdrop, EmptyCard, Gated, Headline, ListingCard, LoadFailed, SkeletonRows, useTabBottom } from "@/components/rifi/ui";
+import { Backdrop, EmptyCard, Gated, Headline, ListingCard, LoadFailed, RiseIn, SkeletonRows, useTabBottom } from "@/components/rifi/ui";
 import { useAccount } from "@/lib/account";
 import { listMyJourneys } from "@/lib/api.gen";
 import { useLoad } from "@/lib/use-load";
@@ -36,14 +36,16 @@ export default function Journeys() {
         ListHeaderComponent={
           <View className="mb-item gap-item">
             <Headline detail="Journeys you posted and the ones you asked to join.">Journeys</Headline>
-            <SegmentedControl
-              options={[
-                { label: "Upcoming", value: "upcoming" },
-                { label: "Past", value: "past" },
-              ]}
-              value={tab}
-              onChange={setTab}
-            />
+            <RiseIn index={0}>
+              <SegmentedControl
+                options={[
+                  { label: "Upcoming", value: "upcoming" },
+                  { label: "Past", value: "past" },
+                ]}
+                value={tab}
+                onChange={setTab}
+              />
+            </RiseIn>
           </View>
         }
         ListEmptyComponent={
@@ -53,9 +55,13 @@ export default function Journeys() {
             ) : load.loading || !load.data ? (
               <SkeletonRows />
             ) : tab === "upcoming" ? (
-              <EmptyCard icon="calendar" title="No upcoming journeys" detail="Find a ride going your way, or post your own." action={{ label: "Explore journeys", onPress: () => router.push("/(tabs)/explore") }} />
+              <RiseIn key="upcoming" index={1}>
+                <EmptyCard icon="calendar" title="No upcoming journeys" detail="Find a ride going your way, or post your own." action={{ label: "Explore journeys", onPress: () => router.push("/(tabs)/explore") }} />
+              </RiseIn>
             ) : (
-              <EmptyCard icon="clock" title="No past journeys yet" detail="Completed and cancelled journeys are kept here." />
+              <RiseIn key="past" index={1}>
+                <EmptyCard icon="clock" title="No past journeys yet" detail="Completed and cancelled journeys are kept here." />
+              </RiseIn>
             )}
           </Gated>
         }

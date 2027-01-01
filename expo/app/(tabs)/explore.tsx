@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Backdrop, Chip, EmptyCard, Field, Gated, Glass, Headline, ListingCard, LoadFailed, Row, SkeletonRows, useTabBottom, type Listing } from "@/components/rifi/ui";
+import { Backdrop, Chip, EmptyCard, Field, Gated, Glass, Headline, ListingCard, LoadFailed, RiseIn, Row, SkeletonRows, useTabBottom, type Listing } from "@/components/rifi/ui";
 import { useAccount } from "@/lib/account";
 import { listListings } from "@/lib/api.gen";
 import { useLoad } from "@/lib/use-load";
@@ -85,15 +85,21 @@ export default function Explore() {
           ListHeaderComponent={
             <View className="mb-item gap-item">
               <Headline detail="Rides, shared auto and cab groups, and requests from verified students.">Explore</Headline>
-              <Field label="Search a place" placeholder="Kompally, Medchal, Secunderabad…" value={text} onChangeText={setText} returnKeyType="search" autoCorrect={false} />
-              <View className="flex-row flex-wrap gap-stack">
-                {KINDS.map((k) => (
-                  <Chip key={k.value} label={k.label} selected={kind === k.value} onPress={() => setKind(k.value)} />
-                ))}
-              </View>
-              <Glass>
-                <Row icon="tram" title="Transit connections" detail="Bus, rail and metro stops near campus" onPress={() => router.push("/transit")} />
-              </Glass>
+              <RiseIn index={0}>
+                <Field label="Search a place" placeholder="Kompally, Medchal, Secunderabad…" value={text} onChangeText={setText} returnKeyType="search" autoCorrect={false} />
+              </RiseIn>
+              <RiseIn index={1}>
+                <View className="flex-row flex-wrap gap-stack">
+                  {KINDS.map((k) => (
+                    <Chip key={k.value} label={k.label} selected={kind === k.value} onPress={() => setKind(k.value)} />
+                  ))}
+                </View>
+              </RiseIn>
+              <RiseIn index={2}>
+                <Glass>
+                  <Row icon="tram" title="Transit connections" detail="Bus, rail and metro stops near campus" onPress={() => router.push("/transit")} />
+                </Glass>
+              </RiseIn>
             </View>
           }
           ListEmptyComponent={
@@ -103,12 +109,14 @@ export default function Explore() {
               ) : first.loading || !first.data ? (
                 <SkeletonRows count={4} />
               ) : (
-                <EmptyCard
-                  icon="magnifyingglass"
-                  title={query ? "No journeys match that place" : "No open journeys right now"}
-                  detail="Post a ride request and students going your way can offer you a seat."
-                  action={{ label: "Create a journey", onPress: () => router.push("/(tabs)/create") }}
-                />
+                <RiseIn index={1}>
+                  <EmptyCard
+                    icon="magnifyingglass"
+                    title={query ? "No journeys match that place" : "No open journeys right now"}
+                    detail="Post a ride request and students going your way can offer you a seat."
+                    action={{ label: "Create a journey", onPress: () => router.push("/(tabs)/create") }}
+                  />
+                </RiseIn>
               )}
             </Gated>
           }

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 
 import { DateField, SegmentedControl, Stepper } from "@/components/native";
-import { ActionButton, Chip, EmptyCard, Field, Gated, Glass, Headline, Notice, Screen } from "@/components/rifi/ui";
+import { ActionButton, Chip, EmptyCard, Field, Gated, Glass, Headline, Notice, RiseIn, Screen } from "@/components/rifi/ui";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { useAccount } from "@/lib/account";
@@ -89,16 +89,19 @@ export default function Create() {
       <Headline detail="Offer a seat, start an auto or cab group, or ask for a ride.">Create</Headline>
       <Gated verified reason="Sign in to offer a ride, start a group or post a ride request.">
         <View className="gap-item">
-          <SegmentedControl
-            options={[
-              { label: "Offer ride", value: "ride" },
-              { label: "Start group", value: "group" },
-              { label: "Need a ride", value: "request" },
-            ]}
-            value={kind}
-            onChange={setKind}
-          />
+          <RiseIn index={0}>
+            <SegmentedControl
+              options={[
+                { label: "Offer ride", value: "ride" },
+                { label: "Start group", value: "group" },
+                { label: "Need a ride", value: "request" },
+              ]}
+              value={kind}
+              onChange={setKind}
+            />
+          </RiseIn>
 
+          <RiseIn key={kind} index={1}>
           {kind === "ride" ? (
             vehicles.length === 0 ? (
               <EmptyCard icon="car" title="Add your vehicle first" detail="A ride needs the bike, scooty or car you will use, so seats never exceed what it can carry." action={{ label: "Add a vehicle", onPress: () => router.push("/vehicles") }} />
@@ -156,7 +159,9 @@ export default function Create() {
               </View>
             </Glass>
           ) : null}
+          </RiseIn>
 
+          <RiseIn index={2}>
           <Glass>
             <View className="gap-item p-inset">
               <Field label="From" value={origin} onChangeText={setOrigin} placeholder="Starting point" />
@@ -176,7 +181,9 @@ export default function Create() {
               </View>
             </View>
           </Glass>
+          </RiseIn>
 
+          <RiseIn index={3}>
           <Glass>
             <View className="gap-item p-inset">
               <DateField label="Day" value={when} onChange={setWhen} mode="date" />
@@ -185,7 +192,9 @@ export default function Create() {
               {when.getTime() <= Date.now() ? <Notice icon="exclamationmark.triangle">Choose a time in the future.</Notice> : null}
             </View>
           </Glass>
+          </RiseIn>
 
+          <RiseIn index={4}>
           <Glass>
             <View className="gap-item p-inset">
               {kind !== "request" ? (
@@ -212,8 +221,11 @@ export default function Create() {
               <Field label="Notes (optional)" value={notes} onChangeText={setNotes} placeholder="Meeting point, helmet, luggage…" multiline maxLength={400} />
             </View>
           </Glass>
+          </RiseIn>
 
-          <ActionButton label={kind === "ride" ? "Post ride" : kind === "group" ? "Start group" : "Post ride request"} onPress={() => void submit()} busy={busy} disabled={!ready} />
+          <RiseIn index={5}>
+            <ActionButton label={kind === "ride" ? "Post ride" : kind === "group" ? "Start group" : "Post ride request"} onPress={() => void submit()} busy={busy} disabled={!ready} />
+          </RiseIn>
         </View>
       </Gated>
     </Screen>
